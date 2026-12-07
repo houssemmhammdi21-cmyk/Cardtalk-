@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardTalk</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#17243a;
+ padding:22px;
+ text-align:center;
+ border-bottom:2px solid #d6ad55;
+}
+header h1{color:#e8bd65;margin:0}
+header p{color:#b8c4d5}
+main{padding:20px;max-width:600px;margin:auto}
+h2{color:#e8bd65}
+.games{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.game{
+ background:#1d2b42;
+ border:1px solid #40516c;
+ border-radius:14px;
+ padding:22px 10px;
+ text-align:center;
+ cursor:pointer;
+ font-size:19px;
+ color:white;
+}
+.game:active{background:#344967}
+button{
+ background:#d6ad55;
+ color:#142033;
+ border:0;
+ border-radius:10px;
+ padding:13px 20px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.panel{
+ background:#1d2b42;
+ padding:20px;
+ border-radius:14px;
+ margin-top:20px;
+ text-align:center;
+}
+select{
+ padding:10px;
+ border-radius:8px;
+}
+#status{color:#9fdeb0}
+</style>
+</head>
+<body>
+<header>
+<h1>♠ CardTalk ♥</h1>
+<p>Play cards. Meet people. Talk live.</p>
+</header>
+
+<main>
+<h2 id="welcome">Welcome to CardTalk!</h2>
+
+<label for="language">Language:</label>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+</select>
+
+<h2 id="choose">Choose your game</h2>
+
+<div class="games">
+<div class="game" onclick="selectGame('Rummy')">
+🃏<br>Rummy
+</div>
+<div class="game" onclick="selectGame('Trix')">
+♠<br>Trix
+</div>
+<div class="game" onclick="selectGame('Baloot')">
+♥<br>Baloot
+</div>
+</div>
+
+<div class="panel">
+<h2 id="selected">Select a game to start</h2>
+<p id="status">🌍 Global community</p>
+<button onclick="alert('Multiplayer service coming soon!')">
+Find Players
+</button>
+</div>
+
+<div class="panel">
+<h2>🎙️ Live Voice Chat</h2>
+<p>Connect and talk with players around the world.</p>
+<button onclick="alert('Voice chat will be activated in a future version.')">
+Join Voice Chat
+</button>
+</div>
+</main>
+
+<script>
+function selectGame(game){
+ document.getElementById('selected').innerText=
+ 'Selected game: '+game;
+}
+function changeLanguage(){
+ let lang=document.getElementById('language').value;
+ if(lang==='ar'){
+  document.documentElement.dir='rtl';
+  document.getElementById('welcome').innerText='مرحبا بك في CardTalk!';
+  document.getElementById('choose').innerText='اختر لعبتك';
+ }else if(lang==='fr'){
+  document.documentElement.dir='ltr';
+  document.getElementById('welcome').innerText='Bienvenue sur CardTalk!';
+  document.getElementById('choose').innerText='Choisissez votre jeu';
+ }else{
+  document.documentElement.dir='ltr';
+  document.getElementById('welcome').innerText='Welcome to CardTalk!';
+  document.getElementById('choose').innerText='Choose your game';
+ }
+}
+</script>
+</body>
+</html>
